@@ -1,0 +1,100 @@
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
+
+# ==============================
+# Environment variables
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Logs
+# ==============================
+*.log
+logs/
+*.out
+
+# ==============================
+# ML Models (IMPORTANT)
+# ==============================
+saved_models/*
+!saved_models/.gitkeep
+
+# If you REALLY want specific models tracked, uncomment below:
+# !saved_models/burnout_model.pkl
+# !saved_models/productivity_model.pkl
+
+# ==============================
+# Data files
+# ==============================
+*.csv
+*.xlsx
+*.json
+*.parquet
+
+# Keep example/demo data if needed
+!synthetic_training_data.csv
+
+# ==============================
+# Model artifacts / checkpoints
+# ==============================
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.ckpt
+
+# ==============================
+# Jupyter / experiments
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Build / cache
+# ==============================
+build/
+dist/
+.cache/
+*.egg-info/
+
+# ==============================
+# Testing / coverage
+# ==============================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# ==============================
+# OS / Editor junk
+# ==============================
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# Docker
+# ==============================
+*.tar
+docker-compose.override.yml
+
+# ==============================
+# Temporary / debug
+# ==============================
+*.tmp
+*.bak
