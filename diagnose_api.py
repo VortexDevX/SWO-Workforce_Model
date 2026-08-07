@@ -29,7 +29,7 @@ def probe(label: str, method: str, url: str, **kwargs):
         print(f"   ❌ CONNECTION FAILED: {e}")
         return None
     except requests.Timeout:
-        print(f"   ❌ TIMEOUT after 15s")
+        print("   ❌ TIMEOUT after 15s")
         return None
 
     print(f"   Status: {resp.status_code}")
@@ -38,7 +38,7 @@ def probe(label: str, method: str, url: str, **kwargs):
 
     # Show first 1000 chars of response body
     body = resp.text[:1000]
-    print(f"   Body (first 1000 chars):")
+    print("   Body (first 1000 chars):")
     for line in body.splitlines()[:20]:
         print(f"      {line}")
 
@@ -60,7 +60,7 @@ def probe(label: str, method: str, url: str, **kwargs):
             print(f"   JSON type: {type(data)}")
         return data
     except (json.JSONDecodeError, ValueError):
-        print(f"   ⚠️  Response is NOT valid JSON")
+        print("   ⚠️  Response is NOT valid JSON")
         return None
 
 

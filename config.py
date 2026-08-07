@@ -1,4 +1,5 @@
 """Central configuration for the workforce ML module."""
+
 import os
 from pathlib import Path
 
@@ -7,7 +8,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ─── API ────────────────────────────────────────────────────────────────
-API_BASE_URL: str = os.getenv("API_BASE_URL", "https://manan.digimeck.in")
+API_BASE_URL: str = os.getenv(
+    "API_BASE_URL", "https://emp-manan.mvlab.cloud"
+)
 ML_API_KEY: str = os.getenv("ML_API_KEY", "")
 
 # ─── Paths ──────────────────────────────────────────────────────────────
@@ -40,3 +43,4 @@ TRAINING_DATA_LIMIT = int(os.getenv("TRAINING_DATA_LIMIT", "10000"))
 TEST_SIZE = 0.20
 RANDOM_STATE = 42
 MIN_HISTORY_DAYS = int(os.getenv("MIN_HISTORY_DAYS", "30"))
+ALLOW_SYNTHETIC_DATA = os.getenv("ALLOW_SYNTHETIC_DATA", "false").lower() == "true"

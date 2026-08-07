@@ -244,7 +244,7 @@ def main():
     df = generate_dataset(employee_ids=employee_ids, n_days=args.days)
     df.to_csv(args.output, index=False)
 
-    print(f"\n📊 Dataset Summary:")
+    print("\n📊 Dataset Summary:")
     print(f"   Employee IDs: {employee_ids}")
     print(f"   Rows: {len(df)}")
     print(f"   Date range: {df['time_stamp'].min().date()} → {df['time_stamp'].max().date()}")

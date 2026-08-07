@@ -1,7 +1,6 @@
 # preflight.py
 """Connectivity preflight for remote ML API endpoints."""
 from __future__ import annotations
-import sys
 from api_client import get_client
 
 

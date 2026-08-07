@@ -1,4 +1,5 @@
 """Train / predict orchestrator for all workforce ML models."""
+
 from __future__ import annotations
 
 import logging
@@ -32,7 +33,7 @@ SYNTHETIC_CSV = Path(__file__).parent / "synthetic_training_data.csv"
 def _fetch_data() -> pd.DataFrame:
     """
     Fetch training data from the API.
-    Falls back to local synthetic CSV if the API returns 0 rows.
+    Synthetic fallback is available only when explicitly enabled for demos/tests.
     """
     try:
         df = get_client().get_training_data()
@@ -40,7 +41,7 @@ def _fetch_data() -> pd.DataFrame:
         logger.warning("API call failed: %s", exc)
         df = pd.DataFrame()
 
-    if df.empty and SYNTHETIC_CSV.exists():
+    if df.empty and config.ALLOW_SYNTHETIC_DATA and SYNTHETIC_CSV.exists():
         logger.warning(
             "API returned 0 rows — loading synthetic data from %s", SYNTHETIC_CSV
         )
@@ -54,15 +55,15 @@ def _fetch_data() -> pd.DataFrame:
         )
     elif df.empty:
         logger.error(
-            "API returned 0 rows and no synthetic CSV found at %s.\n"
-            "Run: python generate_synthetic_data.py --employees 50 --days 90",
-            SYNTHETIC_CSV,
+            "API returned no data. Training/prediction will stop. "
+            "Set ALLOW_SYNTHETIC_DATA=true only for an intentional demo run."
         )
 
     return df
 
 
 # ─── Pipeline commands ──────────────────────────────────────────────────
+
 
 def train_all() -> None:
     t0 = time.time()
@@ -124,7 +125,8 @@ def predict_all() -> None:
             counts[name] = len(predictions)
         except FileNotFoundError:
             logger.warning(
-                "Skipping %s: model artifact missing (train first)", name,
+                "Skipping %s: model artifact missing (train first)",
+                name,
             )
             counts[name] = 0
         except Exception:

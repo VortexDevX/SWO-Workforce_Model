@@ -54,13 +54,8 @@ class MLAPIClient:
             except requests.RequestException as exc:
                 last_exc = exc
                 status = 0
-                body = ""
                 if getattr(exc, "response", None) is not None:
                     status = exc.response.status_code
-                    try:
-                        body = exc.response.text[:500]
-                    except Exception:
-                        pass
 
                 # Don't retry client errors
                 if status in self.NO_RETRY_CODES:

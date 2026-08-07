@@ -218,9 +218,7 @@ def predict_all(df: pd.DataFrame | None = None) -> List[Dict[str, Any]]:
     model = artifact.get("model")
     feature_cols: List[str] = artifact["feature_cols"]
     constant_class: int | None = artifact.get("constant_class")
-    classes_present: list = artifact.get("classes_present", [0, 1, 2])
     xgb_to_label: dict = artifact.get("xgb_to_label", {0: 0, 1: 1, 2: 2})
-    n_classes_trained: int = artifact.get("n_classes_trained", 3)
 
     api = get_client()
     if df is None:
